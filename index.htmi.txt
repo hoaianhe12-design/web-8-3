@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Tỏ Tình</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* Sao */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* Chữ rơi */
+.text{
+    position:absolute;
+    white-space:nowrap;
+    color:#ffb6f9;
+    text-shadow:0 0 10px #ff69f5;
+}
+
+/* 4 lớp tốc độ */
+.layer1{ animation: fall 10s linear infinite; font-size:22px;}
+.layer2{ animation: fall 14s linear infinite; font-size:24px;}
+.layer3{ animation: fall 18s linear infinite; font-size:26px;}
+.layer4{ animation: fall 22s linear infinite; font-size:28px;}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+    10%{opacity:1;}
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+
+/* 15 câu tỏ tình */
+const texts=[
+"Anh thích em thật rồi...",
+"Em có biết không, em rất đặc biệt",
+"Gặp em là điều đẹp nhất",
+"Anh muốn ở bên em thật lâu",
+"Em làm trái tim anh rung động",
+"Anh thích nụ cười của em",
+"Chỉ cần em ở đây là đủ",
+"Anh muốn nắm tay em",
+"Anh muốn cùng em đi khắp nơi",
+"Em là điều ngọt ngào nhất",
+"Anh lỡ thương em mất rồi",
+"Ở bên em anh rất vui",
+"Anh muốn trở thành người của em",
+"Cho anh cơ hội nhé?",
+"Anh yêu em ❤️"
+];
+
+/* Tạo sao */
+for(let i=0;i<120;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.left=Math.random()*window.innerWidth+"px";
+    star.style.top=Math.random()*window.innerHeight+"px";
+    star.style.animationDuration=(1+Math.random()*3)+"s";
+    document.body.appendChild(star);
+}
+
+/* Tạo chữ rơi */
+function createText(){
+    let text=document.createElement("div");
+    text.className="text layer"+(Math.floor(Math.random()*4)+1);
+    text.innerText=texts[Math.floor(Math.random()*texts.length)];
+    text.style.left=Math.random()*window.innerWidth+"px";
+    document.body.appendChild(text);
+
+    setTimeout(()=>{text.remove()},22000);
+}
+
+setInterval(createText,800);
+
+</script>
+
+</body>
+</html>
